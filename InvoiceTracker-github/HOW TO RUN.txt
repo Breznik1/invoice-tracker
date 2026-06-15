@@ -1,0 +1,24 @@
+INVOICE TRACKER — HOW TO RUN
+=============================
+
+FIRST-TIME SETUP
+  1. Copy config.example.json to config.json and edit the three paths
+     (the folder to watch, and where to write the Excel + log).
+  2. Set your Anthropic API key:
+        setx ANTHROPIC_API_KEY "sk-ant-..."
+     then open a NEW PowerShell window.
+
+START IT
+  Open PowerShell in this folder and run:
+        .\run.ps1
+  Keep the terminal window open (you can minimize it).
+
+USE IT
+  Drop any invoice PDF into the watched folder. The tracker reads it with
+  Claude and adds a row to your Excel tracker automatically.
+
+NOTES
+  - Close the Excel file before dropping invoices in, or it can't save.
+  - If you missed invoices while the watcher was off, just start it — it
+    catches up automatically on the folder's existing PDFs.
+  - Check the .log file (path set in config.json) if something seems off.
